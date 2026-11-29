@@ -6,7 +6,6 @@
 ![status: experimental](docs/badges/status.svg)
 ![runtime dependencies: none](docs/badges/dependencies.svg)
 ![Python: standard library only](docs/badges/python.svg)
-![JavaScript: no build step](docs/badges/javascript.svg)
 ![QML: Omarchy plugin](docs/badges/qml.svg)
 
 A pre-flight check for a public GitHub repository, run before you point a coding agent at it, build it, or install it. Give it a repository and get a report a person can read in a few minutes. It never runs code from the repository.
@@ -15,21 +14,20 @@ A pre-flight check for a public GitHub repository, run before you point a coding
 | --- | --- |
 | ![The Luddite Scout window showing a report for TechLuddite/luddite-gestures, with severity totals and one card for each check](docs/screenshots/plugin-report.png) | ![A comparison of an installed copy of luddite-gestures against TechLuddite/luddite-gestures, reporting one changed file with its changed line and one added file](docs/screenshots/plugin-compare.png) |
 
-| Installed plugins and their sources | The website's summary |
-| --- | --- |
-| ![The installed plugins list, showing three TechLuddite plugins with Installed, Source and Compare buttons](docs/screenshots/plugin-installed.png) | ![Website report summary for TechLuddite/NetReady, listing S1 to S9 with their status and finding counts](docs/screenshots/website-summary.png) |
+| Installed plugins and their sources |
+| --- |
+| ![The installed plugins list, showing three TechLuddite plugins with Installed, Source and Compare buttons](docs/screenshots/plugin-installed.png) |
 
-All four show repositories from this account, captured on 2026-11-27 at version 0.5.0.
+All three show repositories from this account, captured on 2026-11-27 at version 0.5.0.
 
 **Contents:** [Front ends](#front-ends) · [What it checks](#what-it-checks) · [Omarchy plugin](#omarchy-plugin) · [Terminal](#terminal) · [Documentation](#documentation) · [Credits](#credits) · [Help and security](#help-and-security) · [Licence](#licence)
 
 ## Front ends
 
-Four ways to use it, all running the same checks:
+Three ways to use it, all running the same checks:
 
 | Front end | How | Documentation |
 | --- | --- | --- |
-| Website | https://techluddite.github.io/Luddite-Scout/. Everything runs in your browser. | [docs/website.md](docs/website.md) |
 | Terminal | `bin/scout owner/repo`. One Python file, standard library only. | [docs/terminal.md](docs/terminal.md) |
 | Omarchy | A bar widget and panel for the Omarchy desktop. | [docs/omarchy-plugin.md](docs/omarchy-plugin.md) |
 | Agent skill | `luddite-scout.skill` for Claude Code and the Claude apps, from [luddite-scout-skill](https://github.com/TechLuddite/luddite-scout-skill). The agent gets a summary with no text from the scanned repository. | [docs/agent-skill.md](docs/agent-skill.md) |
@@ -50,7 +48,7 @@ Four ways to use it, all running the same checks:
 
 | S10 AUR build recipe | Terminal and plugin only, for one AUR package: checksums, unpinned checkouts, downloads inside build functions, `sudo`, and what the install script does as root |
 
-Findings are pattern matches for a person to judge. A clean report is not proof that a repository is safe. [docs/checks.md](docs/checks.md) has the full list, what each status means, and example reports.
+Findings are pattern matches for a person to judge. A clean report is not proof that a repository is safe. [docs/checks.md](docs/checks.md) has the full list and what each status means.
 
 ## Omarchy plugin
 
@@ -88,7 +86,6 @@ One Python file, standard library only. [docs/terminal.md](docs/terminal.md) has
 ## Documentation
 
 - [Checks](docs/checks.md)
-- [Website](docs/website.md)
 - [Terminal](docs/terminal.md)
 - [Omarchy plugin](docs/omarchy-plugin.md)
 - [Agent skill](docs/agent-skill.md)

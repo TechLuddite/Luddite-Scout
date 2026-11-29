@@ -6,7 +6,7 @@
   "author": "TechLuddite",
   "license": "MIT",
   "description": "Pre-flight check for a public GitHub repository, before you let an agent near it, build it, or add it as an Omarchy plugin. Runs nothing from the repository.",
-  "homepage": "https://techluddite.github.io/Luddite-Scout/",
+  "homepage": "https://github.com/TechLuddite/Luddite-Scout",
   "repository": "https://github.com/TechLuddite/Luddite-Scout",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarIcon.qml" },

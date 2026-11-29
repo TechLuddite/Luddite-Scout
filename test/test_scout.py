@@ -1,4 +1,4 @@
-"""Runs the shared cases in test/fixtures/cases.json against bin/scout.
+"""Runs the cases in test/fixtures/cases.json against bin/scout.
 
     python3 -m unittest discover -s test
 """
@@ -220,6 +220,23 @@ class TerminalOutput(unittest.TestCase):
 
     def test_error_message_is_escaped(self):
         self.assertEqual(scout.term_safe("a\x1bb\nc"), "a⟦U+001B⟧b⟦U+000A⟧c")
+
+
+class OwnRepository(unittest.TestCase):
+    # The repository runs its own S3 on itself: no source file may contain a
+    # literal invisible or direction-changing character. Write them as escapes.
+    SKIP_DIRS = {".git", "node_modules", "__pycache__", "dist"}
+    SKIP_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".ico", ".pyc"}
+
+    def test_no_hidden_characters(self):
+        hits = []
+        for path in sorted(ROOT.rglob("*")):
+            rel = path.relative_to(ROOT)
+            if not path.is_file() or self.SKIP_DIRS.intersection(rel.parts) or path.suffix.lower() in self.SKIP_SUFFIXES:
+                continue
+            if scout.scan_text(path.read_text(encoding="utf-8", errors="replace")):
+                hits.append(str(rel))
+        self.assertEqual(hits, [])
 
 
 if __name__ == "__main__":

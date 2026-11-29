@@ -1,26 +1,25 @@
 # Development
 
 ```sh
-npm test        # node --test and python3 -m unittest, no packages to install
-npm run serve   # python3 -m http.server 8000
+npm test        # python3 -m unittest discover -s test, no packages to install
 ```
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
-| `index.html`, `about.html`, `css/`, `js/` | The website |
-| `js/checks/` | The checks, as used by the website |
 | `bin/scout` | The checks, as used by the terminal, the Omarchy panel and the agent skill |
-| `BarIcon.qml`, `Panel.qml`, `Plain.qml`, `manifest.json`, `preview.png` | The Omarchy plugin |
-| `test/` | Tests for both implementations, and shared cases in `test/fixtures/cases.json` |
+| `BarIcon.qml`, `Panel.qml`, `ScoutBody.qml`, `Plain.qml`, `manifest.json`, `preview.png` | The Omarchy plugin |
+| `test/` | The tests, and the cases in `test/fixtures/cases.json` |
 | `docs/` | This documentation |
 
-## Two implementations, one set of cases
+## Checks and cases
 
-The checks exist twice: in `js/checks/` for the website and in `bin/scout` for everything else. Both run the same cases from `test/fixtures/cases.json`, and finding titles must match, so a rule changed in one place and not the other fails the tests. A further test runs S3 over this repository itself.
+The checks are in `bin/scout`. `test/test_scout.py` runs them against the cases in `test/fixtures/cases.json`. A further test runs S3 over this repository itself.
 
-Every finding in `bin/scout` carries a `rule` ID from the `RULES` table, which `--agent` mode uses in place of the title. A new finding needs a new entry there, and the shared-case tests fail if a finding has no known rule.
+The website that ran a second copy of the checks in the browser was removed on 2026-11-29. Its last state is on the branch `website-archive-2026-11-29`.
+
+Every finding in `bin/scout` carries a `rule` ID from the `RULES` table, which `--agent` mode uses in place of the title. A new finding needs a new entry there, and the case tests fail if a finding has no known rule.
 
 ## The agent skill
 
