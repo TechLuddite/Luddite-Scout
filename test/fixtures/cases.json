@@ -1,5 +1,5 @@
 {
-  "_about": "Shared cases run by both test/checks.test.js (the browser checks) and test/test_scout.py (bin/scout). A text field may be a string or a list of parts joined with no separator; parts keep sample attack strings from appearing literally in the source tree. Finding titles must match in both implementations.",
+  "_about": "Cases run by test/test_scout.py against bin/scout. A text field may be a string or a list of parts joined with no separator; parts keep sample attack strings from appearing literally in the source tree.",
 
   "repo_input": [
     { "input": "TechLuddite/NetReady", "expect": { "owner": "TechLuddite", "repo": "NetReady" } },

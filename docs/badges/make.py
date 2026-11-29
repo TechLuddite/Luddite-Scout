@@ -40,7 +40,6 @@ def badges():
         "status.svg": badge("status", "experimental", "#c9601a"),
         "dependencies.svg": badge("runtime dependencies", "none", "#2e8b3d"),
         "python.svg": badge("Python", "standard library only", "#3776ab"),
-        "javascript.svg": badge("JavaScript", "no build step", "#8a7a00"),
         "qml.svg": badge("QML", "Omarchy plugin", "#2f9e44"),
     }
 

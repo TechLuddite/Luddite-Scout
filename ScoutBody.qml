@@ -11,7 +11,7 @@ ColumnLayout {
   id: view
 
   // The object that owns the scan: report, running, errorText, target,
-  // startScan(target), stopScan(), list(), websiteUrl, shownPerCheck.
+  // startScan(target), stopScan(), list(), shownPerCheck.
   required property var scout
   property bool inWindow: false
   property color foreground: Commons.Color.foreground
@@ -923,7 +923,7 @@ ColumnLayout {
             Plain {
               Layout.fillWidth: true
               visible: check.findings.length > view.scout.shownPerCheck
-              text: (check.findings.length - view.scout.shownPerCheck) + " more. The website and bin/scout show the full list."
+              text: (check.findings.length - view.scout.shownPerCheck) + " more. bin/scout in a terminal shows the full list."
               color: view.foreground
               opacity: 0.6
               font.family: view.fontFamily
@@ -957,15 +957,6 @@ ColumnLayout {
       opacity: 0.6
       font.family: view.fontFamily
       font.pixelSize: Style.font.caption
-    }
-
-    Button {
-      text: "Open website"
-      bordered: true
-      foreground: view.foreground
-      accent: view.accent
-      fontFamily: view.fontFamily
-      onClicked: Qt.openUrlExternally(view.scout.websiteUrl)
     }
   }
 }

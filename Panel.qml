@@ -7,7 +7,7 @@ import qs.Commons as Commons
 import qs.Ui
 
 // Luddite Scout: type a public GitHub repository, get the same report the
-// website gives, without leaving the desktop.
+// terminal gives, without leaving the desktop.
 //
 // All network access and all checking happens in bin/scout, a separate
 // Python process with a fixed host allowlist, response caps and an overall
@@ -23,7 +23,6 @@ Panel {
 
   readonly property string pluginDir:
     String(Qt.resolvedUrl(".")).replace(/^file:\/\//, "").replace(/\/$/, "")
-  readonly property string websiteUrl: "https://techluddite.github.io/Luddite-Scout/"
 
   // The helper gets a fixed PATH and only what the GitHub CLI needs to reach
   // its stored login: the home and config directories, and the session bus
@@ -142,7 +141,7 @@ Panel {
     if (gen !== root.generation) return
     root.running = false
     if (root.overflowed) {
-      root.errorText = "The report was larger than the panel accepts. Use the website or bin/scout in a terminal."
+      root.errorText = "The report was larger than the panel accepts. Use bin/scout in a terminal."
       return
     }
     var data = null
